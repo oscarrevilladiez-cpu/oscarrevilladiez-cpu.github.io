@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oscar Revilla Díez · Comedia, televisión y publicaciones</title>
+<meta name="description" content="Web oficial de Oscar Revilla Díez: presentador de televisión, cómico y escritor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ===== COLORES (puedes cambiarlos aquí) ===== */
+  :root{
+    --negro:#0b0b0b;
+    --blanco:#ffffff;
+    --rosa:#e8559a;
+    --gris:#8a8a8a;
+    --gris-claro:#f3f3f3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;font-size:19px;line-height:1.6;color:var(--negro);background:var(--blanco)}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;line-height:1;letter-spacing:1px}
+  .contenedor{max-width:1150px;margin:0 auto;padding:0 24px}
+
+  /* ===== CABECERA ===== */
+  header{position:sticky;top:0;z-index:10;background:var(--negro);color:var(--blanco)}
+  .barra{display:flex;justify-content:space-between;align-items:center;height:70px}
+  .logo{font-family:'Oswald',sans-serif;font-size:22px;letter-spacing:2px;text-decoration:none}
+  .logo span{color:var(--rosa)}
+  nav a{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:17px;text-decoration:none;margin-left:32px;transition:color .2s}
+  nav a:hover{color:var(--rosa)}
+  .boton-menu{display:none;background:none;border:0;color:var(--blanco);font-size:30px;cursor:pointer}
+
+  /* ===== PORTADA ===== */
+  .portada{min-height:88vh;display:flex;align-items:flex-end;color:var(--blanco);
+    background:#222 url('img/portada.jpg') center/cover no-repeat;position:relative}
+  .portada::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.1) 60%)}
+  .portada .contenedor{position:relative;padding-bottom:70px;width:100%}
+  .portada h1{font-size:clamp(56px,11vw,140px)}
+  .facetas{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:3px;font-size:clamp(16px,2.2vw,22px);margin-top:18px}
+  .facetas b{color:var(--rosa);font-weight:400}
+
+  /* ===== FRANJAS (secciones) ===== */
+  .franja{padding:100px 0}
+  .franja.oscura{background:var(--negro);color:var(--blanco)}
+  .franja.gris{background:var(--gris-claro)}
+  .franja.rosa{background:var(--rosa);color:var(--blanco)}
+  .titulo{font-size:clamp(48px,8vw,96px);margin-bottom:12px}
+  .raya{width:70px;height:5px;background:var(--rosa);margin:0 0 36px}
+  .franja.rosa .raya{background:var(--blanco)}
+  .intro{font-size:clamp(19px,2vw,23px);max-width:780px;margin-bottom:48px}
+  .dos-columnas{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .video{position:relative;padding-top:56.25%;background:#1d1d1d;border-radius:4px;overflow:hidden}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video .hueco{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:15px}
+  .boton{display:inline-block;margin-top:28px;padding:16px 34px;border:2px solid var(--rosa);color:var(--rosa);
+    font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:2px;text-decoration:none;font-size:18px;transition:.2s}
+  .boton:hover{background:var(--rosa);color:var(--blanco)}
+  .destacado h3{font-size:clamp(34px,4.5vw,52px);margin-bottom:14px}
+  .etiqueta{font-family:'Oswald',sans-serif;color:var(--rosa);letter-spacing:3px;text-transform:uppercase;font-size:16px;margin-bottom:10px}
+
+  /* ===== LISTAS EN FILAS (trayectoria y fechas) ===== */
+  .filas{margin-top:70px;border-top:1px solid currentColor}
+  .fila{display:grid;grid-template-columns:140px 1fr auto;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid rgba(128,128,128,.4)}
+  .fila .anio{font-family:'Oswald',sans-serif;font-size:30px;color:var(--rosa)}
+  .fila .que{font-family:'Oswald',sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:1px}
+  .fila .detalle{color:var(--gris);font-size:17px}
+  .fila a.mini{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:16px;color:var(--rosa);text-decoration:none;white-space:nowrap}
+  .fila a.mini:hover{text-decoration:underline}
+  .subtitulo{font-size:clamp(30px,4vw,44px);margin-top:80px}
+
+  /* ===== PUBLICACIONES ===== */
+  .libros{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:48px}
+  .libro .tapa{aspect-ratio:2/3;background:#ddd center/cover no-repeat;margin-bottom:20px;display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:14px}
+  .libro h3{font-size:28px;margin-bottom:6px}
+  .libro .anio{color:var(--rosa);font-family:'Oswald',sans-serif;letter-spacing:2px;margin-bottom:10px}
+  .libro p{font-size:17px}
+
+  /* ===== CONTACTO ===== */
+  .correo{font-family:'Oswald',sans-serif;font-size:clamp(26px,5vw,56px);text-decoration:none;word-break:break-all}
+  .correo:hover{text-decoration:underline}
+  .redes{margin-top:44px;display:flex;flex-wrap:wrap;gap:28px}
+  .redes a{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:2px;text-decoration:none;font-size:20px;border-bottom:2px solid var(--blanco)}
+
+  footer{background:var(--negro);color:var(--gris);text-align:center;padding:30px 0;font-size:15px}
+
+  /* ===== MÓVIL ===== */
+  @media (max-width:820px){
+    body{font-size:18px}
+    .boton-menu{display:block}
+    nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--negro);padding:10px 24px 24px}
+    nav.abierto{display:block}
+    nav a{display:block;margin:0;padding:14px 0;font-size:24px;border-bottom:1px solid #222}
+    .franja{padding:70px 0}
+    .dos-columnas{grid-template-columns:1fr;gap:32px}
+    .fila{grid-template-columns:1fr;gap:4px}
+    .fila .anio{font-size:26px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= CABECERA Y MENÚ ================= -->
+<header>
+  <div class="contenedor barra">
+    <a href="#inicio" class="logo">OSCAR <span>REVILLA DÍEZ</span></a>
+    <button class="boton-menu" aria-label="Abrir menú" onclick="document.querySelector('nav').classList.toggle('abierto')">☰</button>
+    <nav onclick="this.classList.remove('abierto')">
+      <a href="#comedia">Comedia</a>
+      <a href="#television">Televisión</a>
+      <a href="#publicaciones">Publicaciones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= PORTADA =================
+     La foto se llama "portada.jpg" y va dentro de una carpeta "img" -->
+<section class="portada" id="inicio">
+  <div class="contenedor">
+    <h1>Oscar<br>Revilla Díez</h1>
+    <p class="facetas">Presentador <b>·</b> Cómico <b>·</b> Escritor</p>
+  </div>
+</section>
+
+<!-- ================= FRANJA: COMEDIA ================= -->
+<section class="franja oscura" id="comedia">
+  <div class="contenedor">
+    <h2 class="titulo">Comedia</h2>
+    <div class="raya"></div>
+    <div class="dos-columnas">
+      <div>
+        <p class="intro" style="margin-bottom:0">Texto de ejemplo: monologuista de humor observacional, de los que convierten lo cotidiano en carcajada. Escenarios de Burgos, Madrid y donde haga falta.</p>
+      </div>
+      <!-- VÍDEO DE COMEDIA: sustituye el bloque "hueco" por el iframe de YouTube -->
+      <div class="video"><div class="hueco">Aquí irá un vídeo de YouTube</div></div>
+    </div>
+
+    <!-- Las próximas fechas aparecen solas si hay alguna en la lista FECHAS (abajo del todo) -->
+    <div id="bloque-fechas" style="display:none">
+      <h3 class="subtitulo">Próximas fechas</h3>
+      <div class="filas" id="lista-fechas"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FRANJA: TELEVISIÓN ================= -->
+<section class="franja" id="television">
+  <div class="contenedor">
+    <h2 class="titulo">Televisión</h2>
+    <div class="raya"></div>
+    <p class="intro">Texto de ejemplo: presentador en Canal 54, la televisión decana de Burgos. Actualidad, humor y directo.</p>
+
+    <div class="dos-columnas destacado">
+      <!-- VÍDEO DE REPASO A BURGOS -->
+      <div class="video"><div class="hueco">Aquí irá un vídeo de Repaso a Burgos</div></div>
+      <div>
+        <p class="etiqueta">En antena</p>
+        <h3>Repaso a Burgos</h3>
+        <p>Texto de ejemplo: programa en directo con monólogo, actualidad, llamadas y mensajes de los espectadores.</p>
+        <a class="boton" href="https://canal54.es" target="_blank" rel="noopener">Ver en Canal 54</a>
+      </div>
+    </div>
+
+    <h3 class="subtitulo">Trayectoria</h3>
+    <div class="filas" id="lista-trayectoria"></div>
+  </div>
+</section>
+
+<!-- ================= FRANJA: PUBLICACIONES ================= -->
+<section class="franja gris" id="publicaciones">
+  <div class="contenedor">
+    <h2 class="titulo">Publicaciones</h2>
+    <div class="raya"></div>
+    <p class="intro">Libros y cuentos.</p>
+    <div class="libros" id="lista-libros"></div>
+  </div>
+</section>
+
+<!-- ================= FRANJA: CONTACTO ================= -->
+<section class="franja rosa" id="contacto">
+  <div class="contenedor">
+    <h2 class="titulo">Contacto</h2>
+    <div class="raya"></div>
+    <p class="intro">Contrataciones, televisión y prensa.</p>
+    <a class="correo" href="mailto:contacto@oscarrevilladiez.com">contacto@oscarrevilladiez.com</a>
+    <div class="redes">
+      <!-- Cambia los enlaces "#" por los de tus redes -->
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">YouTube</a>
+      <a href="#" target="_blank" rel="noopener">TikTok</a>
+      <a href="#" target="_blank" rel="noopener">X</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="anio"></span> Oscar Revilla Díez</footer>
+
+<script>
+/* =====================================================================
+   AQUÍ SE EDITA EL CONTENIDO. Copia una línea, pégala debajo y cambia
+   los datos. Respeta las comillas y la coma del final de cada línea.
+   ===================================================================== */
+
+/* --- PRÓXIMAS FECHAS ---
+   Mientras esté vacía, la sección no se ve.
+   Para añadir un show, quita las dos barras // del principio del ejemplo. */
+const FECHAS = [
+  // { fecha: "20 DIC 2027", show: "Nombre del show", lugar: "Sala, Ciudad", entradas: "https://enlace-de-entradas" },
+];
+
+/* --- TRAYECTORIA EN TELEVISIÓN (de más reciente a más antiguo) --- */
+const TRAYECTORIA = [
+  { anio: "20XX–hoy", programa: "Repaso a Burgos", detalle: "Canal 54 · Presentador" },
+  { anio: "20XX", programa: "Nombre del programa", detalle: "Cadena · Función" },
+  { anio: "20XX", programa: "Nombre del programa", detalle: "Cadena · Función" },
+];
+
+/* --- LIBROS Y CUENTOS ---
+   "tapa" es el nombre de la foto de la portada dentro de la carpeta img.
+   Si no hay enlace de compra, deja enlace: "" */
+const LIBROS = [
+  { titulo: "Título del libro", anio: "20XX", texto: "Una o dos frases sobre de qué va.", tapa: "img/libro1.jpg", enlace: "" },
+  { titulo: "Título del cuento", anio: "20XX", texto: "Una o dos frases sobre de qué va.", tapa: "img/libro2.jpg", enlace: "" },
+  { titulo: "Título del cuento", anio: "20XX", texto: "Una o dos frases sobre de qué va.", tapa: "img/libro3.jpg", enlace: "" },
+];
+
+/* ===================== A partir de aquí no hace falta tocar ===================== */
+function esc(t){const d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
+
+if (FECHAS.length) {
+  document.getElementById('bloque-fechas').style.display = 'block';
+  document.getElementById('lista-fechas').innerHTML = FECHAS.map(f => `
+    <div class="fila">
+      <div class="anio">${esc(f.fecha)}</div>
+      <div><div class="que">${esc(f.show)}</div><div class="detalle">${esc(f.lugar)}</div></div>
+      ${f.entradas ? `<a class="mini" href="${esc(f.entradas)}" target="_blank" rel="noopener">Entradas →</a>` : '<span></span>'}
+    </div>`).join('');
+}
+
+document.getElementById('lista-trayectoria').innerHTML = TRAYECTORIA.map(t => `
+  <div class="fila">
+    <div class="anio">${esc(t.anio)}</div>
+    <div><div class="que">${esc(t.programa)}</div><div class="detalle">${esc(t.detalle)}</div></div>
+    <span></span>
+  </div>`).join('');
+
+document.getElementById('lista-libros').innerHTML = LIBROS.map(l => `
+  <div class="libro">
+    <div class="tapa" style="background-image:url('${esc(l.tapa)}')">Portada</div>
+    <p class="anio">${esc(l.anio)}</p>
+    <h3>${esc(l.titulo)}</h3>
+    <p>${esc(l.texto)}</p>
+    ${l.enlace ? `<a class="boton" href="${esc(l.enlace)}" target="_blank" rel="noopener">Conseguirlo</a>` : ''}
+  </div>`).join('');
+
+document.getElementById('anio').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
