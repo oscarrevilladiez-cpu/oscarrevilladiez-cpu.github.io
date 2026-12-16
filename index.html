@@ -40,6 +40,7 @@
   .portada::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.9),rgba(0,0,0,0) 55%)}
   .portada .contenedor{position:relative;padding-bottom:70px;width:100%}
   .portada h1{font-size:clamp(56px,11vw,140px)}
+  .nombre span{display:block;width:max-content;white-space:nowrap;line-height:.92}
   .facetas{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:3px;font-size:clamp(16px,2.2vw,22px);margin-top:18px}
   .facetas b{color:var(--rosa);font-weight:400}
 
@@ -97,6 +98,7 @@
     .franja{padding:70px 0}
     .portada{min-height:85vh;background-size:auto 125%;background-position:60% 70%}
     .portada .contenedor{padding-bottom:40px}
+    .facetas{font-size:14px;letter-spacing:2px;white-space:nowrap}
     .portada::before{background:linear-gradient(to top,rgba(0,0,0,.95),rgba(0,0,0,0) 55%)}
     .dos-columnas{grid-template-columns:1fr;gap:32px}
     .fila{grid-template-columns:1fr;gap:4px}
@@ -124,7 +126,7 @@
      La foto se llama "portada.jpg" y va dentro de una carpeta "img" -->
 <section class="portada" id="inicio">
   <div class="contenedor">
-    <h1>Oscar<br>Revilla Díez</h1>
+    <h1 class="nombre"><span>Oscar</span><span>Revilla Díez</span></h1>
     <p class="facetas">Presentador <b>·</b> Cómico <b>·</b> Escritor</p>
   </div>
 </section>
@@ -261,6 +263,19 @@ document.getElementById('lista-libros').innerHTML = LIBROS.map(l => `
   </div>`).join('');
 
 document.getElementById('anio').textContent = new Date().getFullYear();
+
+/* Ajusta el nombre: las dos líneas con el mismo ancho */
+function ajustarNombre(){
+  const lineas = document.querySelectorAll('.nombre span');
+  const ancho = Math.min(document.querySelector('.portada .contenedor').clientWidth - 48, 640);
+  lineas.forEach(l => {
+    l.style.fontSize = '100px';
+    l.style.fontSize = (100 * ancho / l.getBoundingClientRect().width) + 'px';
+  });
+}
+ajustarNombre();
+if (document.fonts) document.fonts.ready.then(ajustarNombre);
+window.addEventListener('resize', ajustarNombre);
 </script>
 </body>
 </html>
