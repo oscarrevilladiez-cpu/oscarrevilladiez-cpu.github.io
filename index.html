@@ -35,9 +35,9 @@
   .boton-menu{display:none;background:none;border:0;color:var(--blanco);font-size:30px;cursor:pointer}
 
   /* ===== PORTADA ===== */
-  .portada{min-height:88vh;display:flex;align-items:flex-end;color:var(--blanco);
-    background:#222 url('img/portada.jpg') center/cover no-repeat;position:relative}
-  .portada::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.1) 60%)}
+  .portada{min-height:92vh;display:flex;align-items:flex-end;color:var(--blanco);
+    background:#000 url('img/portada.jpg') right 8% top / auto 100% no-repeat;position:relative}
+  .portada::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.9),rgba(0,0,0,0) 55%)}
   .portada .contenedor{position:relative;padding-bottom:70px;width:100%}
   .portada h1{font-size:clamp(56px,11vw,140px)}
   .facetas{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:3px;font-size:clamp(16px,2.2vw,22px);margin-top:18px}
@@ -95,6 +95,8 @@
     nav.abierto{display:block}
     nav a{display:block;margin:0;padding:14px 0;font-size:24px;border-bottom:1px solid #222}
     .franja{padding:70px 0}
+    .portada{background-size:cover;background-position:62% top}
+    .portada::before{background:linear-gradient(to top,rgba(0,0,0,.95),rgba(0,0,0,0) 55%)}
     .dos-columnas{grid-template-columns:1fr;gap:32px}
     .fila{grid-template-columns:1fr;gap:4px}
     .fila .anio{font-size:26px}
