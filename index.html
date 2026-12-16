@@ -267,7 +267,7 @@ document.getElementById('anio').textContent = new Date().getFullYear();
 /* Ajusta el nombre: las dos líneas con el mismo ancho */
 function ajustarNombre(){
   const lineas = document.querySelectorAll('.nombre span');
-  const ancho = Math.min(document.querySelector('.portada .contenedor').clientWidth - 48, 640);
+  const ancho = Math.max(Math.min(window.innerWidth * 0.5, 640), 200);
   lineas.forEach(l => {
     l.style.fontSize = '100px';
     l.style.fontSize = (100 * ancho / l.getBoundingClientRect().width) + 'px';
