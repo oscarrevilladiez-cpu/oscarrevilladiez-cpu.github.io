@@ -11,13 +11,14 @@
 <style>
   :root{--negro:#0b0b0b;--blanco:#ffffff;--rosa:#e6007e;--gris:#9a9a9a}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Inter',sans-serif;background:#000;color:var(--blanco);min-height:100vh}
-  .pagina{min-height:100vh;display:flex;align-items:flex-end;position:relative;
+  body{font-family:'Inter',sans-serif;background:#000;color:var(--blanco)}
+  .pagina{min-height:100vh;min-height:100dvh;display:flex;align-items:flex-end;position:relative;
     background:#000 url('img/portada.jpg') right 8% top / auto 100% no-repeat}
   .pagina::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.92),rgba(0,0,0,0) 60%)}
-  .contenido{position:relative;width:100%;max-width:1150px;margin:0 auto;padding:0 24px 80px}
+  .contenido{position:relative;width:100%;max-width:1150px;margin:0 auto;padding:10px 24px 50px}
   .nombre{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;line-height:.92;letter-spacing:1px}
   .nombre span{display:block;width:max-content;white-space:nowrap}
+  .nombre span:first-child{line-height:1.1}
   .raya{width:70px;height:5px;background:var(--rosa);margin:28px 0}
   .aviso{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:3px;font-size:clamp(20px,2.6vw,28px)}
   .aviso b{color:var(--rosa);font-weight:400}
@@ -45,11 +46,18 @@
 </main>
 <script>
 function ajustarNombre(){
-  const ancho = Math.max(Math.min(window.innerWidth * 0.5, 640), 200);
-  document.querySelectorAll('.nombre span').forEach(l => {
-    l.style.fontSize = '100px';
-    l.style.fontSize = (100 * ancho / l.getBoundingClientRect().width) + 'px';
-  });
+  const lineas = document.querySelectorAll('.nombre span');
+  const contenido = document.querySelector('.contenido');
+  let ancho = Math.max(Math.min(window.innerWidth * (window.innerWidth < 820 ? 0.5 : 0.4), 560), 200);
+  for (let i = 0; i < 30; i++) {
+    lineas.forEach(l => {
+      l.style.fontSize = '100px';
+      l.style.fontSize = (100 * ancho / l.getBoundingClientRect().width) + 'px';
+    });
+    /* Si no cabe en la pantalla sin scroll, lo hace un poco más pequeño */
+    if (contenido.offsetHeight <= window.innerHeight || ancho <= 160) break;
+    ancho *= 0.95;
+  }
 }
 ajustarNombre();
 if (document.fonts) document.fonts.ready.then(ajustarNombre);
